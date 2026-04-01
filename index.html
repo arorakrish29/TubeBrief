@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TubeBrief - YouTube Summarizer</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">Tube<span>Brief</span></div>
+    <a href="#summarizer" class="nav-cta">Try it free</a>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-bg">
+      <div class="blob blob1"></div>
+      <div class="blob blob2"></div>
+    </div>
+    <div class="hero-content">
+      <div class="badge">🤖 Powered by LLaMA AI</div>
+      <h1>Summarize Any Video <span>in Seconds</span></h1>
+      <p>Paste a link. Get a clean AI summary instantly. No fluff, no filler — just the key points.</p>
+      <a href="#summarizer" class="cta-btn">Start Summarizing →</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- FEATURES -->
+    <section class="features-section">
+      <div class="container">
+        <p class="section-label">Why TubeBrief?</p>
+        <h2>Everything you need, nothing you don't</h2>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3>Instant Results</h3>
+            <p>Just paste the YouTube link and get your summary in seconds.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🧠</div>
+            <h3>AI Powered</h3>
+            <p>Uses LLaMA via Groq to generate intelligent, accurate summaries.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🎓</div>
+            <h3>Exam Ready</h3>
+            <p>Get structured study notes with key concepts, definitions and quick recap.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUMMARIZER -->
+    <section class="summarizer-section" id="summarizer">
+      <div class="container">
+        <p class="section-label">Let's go</p>
+        <h2>Paste your video link</h2>
+
+        <!-- INPUT ROW -->
+        <div class="input-row">
+          <input
+            id="youtubeLink"
+            type="text"
+            placeholder="https://www.youtube.com/watch?v=..."
+          />
+          <select id="languageSelect">
+            <option value="English">🇬🇧 English</option>
+            <option value="Hindi">🇮🇳 Hindi</option>
+            <option value="Spanish">🇪🇸 Spanish</option>
+            <option value="French">🇫🇷 French</option>
+            <option value="Arabic">🇸🇦 Arabic</option>
+            <option value="German">🇩🇪 German</option>
+            <option value="Japanese">🇯🇵 Japanese</option>
+          </select>
+          <button id="summarizeBtn">Summarize</button>
+        </div>
+
+        <!-- WHISPER TOGGLE -->
+        <div class="method-toggle">
+          <label class="toggle-label">
+            <input type="checkbox" id="whisperToggle" />
+            <span class="toggle-switch"></span>
+            <span class="toggle-text">
+              🎙️ Use Whisper AI
+              <small>Works for any video — slower but more powerful</small>
+            </span>
+          </label>
+        </div>
+
+        <!-- LOADING -->
+        <div id="loading" class="loading hidden">
+          <div class="spinner"></div>
+          <span id="loadingText">Generating your summary...</span>
+        </div>
+
+        <!-- METHOD USED BADGE -->
+        <div id="methodUsed" class="method-badge hidden"></div>
+
+        <!-- SUMMARY OUTPUT -->
+        <div id="summaryOutput" class="summary-output hidden">
+
+          <!-- Row 1: Basic + Bullets side by side -->
+          <div class="summary-row">
+            <div class="summary-block">
+              <div class="summary-label">📝 Basic Summary</div>
+              <p id="basicText"></p>
+            </div>
+            <div class="summary-block">
+              <div class="summary-label">• Key Points</div>
+              <p id="bulletText"></p>
+            </div>
+          </div>
+
+          <!-- Row 2: Exam Notes full width -->
+          <div class="summary-block exam-block">
+            <div class="summary-label">🎓 Exam Notes</div>
+            <p id="examText"></p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+    <!-- Q&A SECTION -->
+    <section class="qa-section" id="ask">
+      <div class="container">
+        <p class="section-label">Ask Anything</p>
+        <h2>Chat with the video</h2>
+
+        <div class="input-row">
+          <input
+            id="qaLink"
+            type="text"
+            placeholder="https://www.youtube.com/watch?v=..."
+          />
+        </div>
+
+        <div class="qa-input-row">
+          <input
+            id="qaQuestion"
+            type="text"
+            placeholder="What is this video about? Who is the speaker?..."
+          />
+          <button id="askBtn">Ask</button>
+        </div>
+
+        <!-- WHISPER TOGGLE (reuses same styles) -->
+        <div class="method-toggle">
+          <label class="toggle-label">
+            <input type="checkbox" id="qaWhisperToggle" />
+            <span class="toggle-switch"></span>
+            <span class="toggle-text">
+              🎙️ Use Whisper AI
+              <small>Works for any video — slower but more powerful</small>
+            </span>
+          </label>
+        </div>
+
+        <!-- LOADING -->
+        <div id="qaLoading" class="loading hidden">
+          <div class="spinner"></div>
+          <span id="qaLoadingText">Finding the answer...</span>
+        </div>
+
+        <!-- ANSWER OUTPUT -->
+        <div id="qaOutput" class="summary-block hidden">
+          <div class="summary-label">💬 Answer</div>
+          <p id="qaAnswer"></p>
+          <div class="qa-meta" id="qaMeta"></div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>Built with FastAPI + LLaMA + Whisper • TubeBrief</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
